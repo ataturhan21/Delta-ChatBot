@@ -7,6 +7,9 @@ on:
         "tests/**",
         "pyproject.toml",
         "poetry.lock",
+        "static/**",
+        "check_app.py",
+        "start.sh",
         ".github/workflows/regression.yml",
       ]
   pull_request:
@@ -16,6 +19,9 @@ on:
         "tests/**",
         "pyproject.toml",
         "poetry.lock",
+        "static/**",
+        "check_app.py",
+        "start.sh",
         ".github/workflows/regression.yml",
       ]
   workflow_dispatch:
@@ -35,3 +41,14 @@ jobs:
       - name: Byte-compile every module
         run: python -m compileall -q delta-chatbot tests
       - run: python -m unittest discover -s tests -v
+
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: pipx install uv
+      - name: 1-command start
+        run: ./start.sh --check

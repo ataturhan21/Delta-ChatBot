@@ -1,8 +1,18 @@
 # Delta ChatBot
 
+**No live demo:** each answer needs your own OpenAI or Hugging Face key. See [what is proven, and what is not](docs/what-is-proven.md).
+
 A Streamlit application for asking questions about uploaded PDF and plain-text documents. It combines document loading, text chunking, embeddings, Chroma retrieval, and a conversational LangChain chain.
 
-## Start locally
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It installs the locked packages into `.venv` and opens the app at `http://localhost:8501`. It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) and an internet connection. `./start.sh --check` starts the app, opens its page without a key, and stops it. On Windows, run it in Git Bash or WSL.
+
+## Start with Poetry
 
 The original project uses Python 3.10.10 and Poetry 1.4.0. Dependencies are recorded in [`pyproject.toml`](pyproject.toml) and `poetry.lock`.
 
